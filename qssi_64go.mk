@@ -8,6 +8,14 @@ TARGET_BOOTLOADER_BOARD_NAME := qssi_64go
 #IOT platform
 TARGET_QCOM_IOT := true
 
+ifeq ($(TARGET_QCOM_IOT), true)
+
+# Enable telephony feature list for IOT
+TELEPHONY_FEATURE_LIST_ENABLED := true
+
+include device/qcom/iot-feature-config/iotfeatureconfig.mk
+endif
+
 #Align all 64-bit userspace ELF binaries to 16 KB
 PRODUCT_MAX_PAGE_SIZE_SUPPORTED := 16384
 
