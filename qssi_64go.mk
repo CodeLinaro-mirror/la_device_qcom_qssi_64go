@@ -13,7 +13,10 @@ ifeq ($(TARGET_QCOM_IOT), true)
 # Enable telephony feature list for IOT
 TELEPHONY_FEATURE_LIST_ENABLED := true
 
-include device/qcom/iot-feature-config/iotfeatureconfig.mk
+#ifeq ($(TELEPHONY_FEATURE_LIST_ENABLED), true)
+#$(call soong_config_set,qcomfeatureconfig,telephonyfeaturelist,$(TELEPHONY_FEATURE_LIST_ENABLED))
+#endif
+
 endif
 
 #Align all 64-bit userspace ELF binaries to 16 KB
