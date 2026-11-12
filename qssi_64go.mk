@@ -5,6 +5,17 @@ TARGET_BOARD_PLATFORM := qssi
 TARGET_BOARD_SUFFIX := _64go
 TARGET_BOOTLOADER_BOARD_NAME := qssi_64go
 
+#IOT platform
+TARGET_QCOM_IOT := true
+
+ifeq ($(TARGET_QCOM_IOT), true)
+
+# Enable telephony feature list for IOT
+TELEPHONY_FEATURE_LIST_ENABLED := true
+
+include device/qcom/iot-feature-config/iotfeatureconfig.mk
+endif
+
 #Align all 64-bit userspace ELF binaries to 16 KB
 PRODUCT_MAX_PAGE_SIZE_SUPPORTED := 16384
 
@@ -47,6 +58,11 @@ BOARD_AVB_ENABLE := true
 ##############################Go configs###########################################
 #Go variant flag
 TARGET_HAS_LOW_RAM := true
+
+# Secure Element is required by the Shikra Go vendor configuration even though
+# handheld_system.mk omits it for low-RAM products.
+PRODUCT_PACKAGES += \
+    SecureElement
 
 #TARGET_SYSTEM_PROP := device/qcom/qssi_32go/system.prop
 
@@ -152,7 +168,7 @@ PRODUCT_DEVICE := $(VENDOR_QTI_DEVICE)
 PRODUCT_BRAND := qti
 PRODUCT_MODEL := qssi system image for arm64
 
-PRODUCT_EXTRA_VNDK_VERSIONS := 30 31 32 33 34
+PRODUCT_EXTRA_VNDK_VERSIONS := 31 32 33 34
 
 #Initial bringup flags
 TARGET_USES_AOSP := false
